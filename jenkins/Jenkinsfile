@@ -19,16 +19,28 @@ pipeline {
             }
         }
 
-        stage('Build') {
+        stage('Check Node and NPM') {
             steps {
-                echo 'Build stage started'
-                echo 'Application build commands will be added here'
+                sh 'node --version'
+                sh 'npm --version'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                sh 'npm ci'
+            }
+        }
+
+        stage('Build Application') {
+            steps {
+                sh 'npm start'
             }
         }
 
         stage('Finish') {
             steps {
-                echo 'Pipeline completed'
+                echo 'Pipeline completed successfully'
             }
         }
     }
