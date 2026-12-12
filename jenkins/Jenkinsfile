@@ -1,0 +1,35 @@
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Getting latest code from GitHub'
+                checkout scm
+            }
+        }
+
+        stage('Verify Repository') {
+            steps {
+                sh 'pwd'
+                sh 'ls -la'
+                sh 'ls -la jenkins'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Build stage started'
+                echo 'Application build commands will be added here'
+            }
+        }
+
+        stage('Finish') {
+            steps {
+                echo 'Pipeline completed'
+            }
+        }
+    }
+}
